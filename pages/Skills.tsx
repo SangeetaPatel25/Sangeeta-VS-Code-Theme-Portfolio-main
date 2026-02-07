@@ -16,10 +16,10 @@ const Skills: NextPage = () => {
         <link rel="icon" href="/favicon.ico" />
         <meta property="og:title" content={"Skills"} />
         <meta name="description" content={`Skills`} />
-        <link rel="canonical" href={"https://www.rajsavaliya.com"} />
+        <link rel="canonical" href={"https://www.sangeetapatel.com"} />
         <meta property="og:locale" content="en_US" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={"https://www.rajsavaliya.com"} />
+        <meta property="og:url" content={"https://www.sangeetapatel.com"} />
         <meta property="og:site_name" content="Sangeeta Patel" />
         <meta property="og:image" content="/mainthumbnail.PNG" />
         <meta property="og:image:width" content="1040" />
@@ -333,13 +333,50 @@ const Skills: NextPage = () => {
               <div className="relative">
                 <dt>
                   <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
-                    <img
-                      src="https://img.icons8.com/color/144/000000/jira.png"
-                      width="80%"
-                    />
+                    <img src="https://img.icons8.com/color/144/git.png" />
                   </div>
                   <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
-                    JIRA
+                    Git
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/ios-glyphs/144/github.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    GitHub
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/color/144/sentry.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    Sentry
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/color/144/sonarqube.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    SonarQube
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/color/144/jenkins.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    Jenkins
                   </p>
                 </dt>
               </div>

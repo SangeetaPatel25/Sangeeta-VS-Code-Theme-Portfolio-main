@@ -49,10 +49,10 @@ const Gaming: NextPage = () => {
           content={` Playing Games is one of the activities i like to do in my
                     spare time`}
         />
-        <link rel="canonical" href={"https://www.rajsavaliya.com"} />
+        <link rel="canonical" href={"https://www.sangeetapatel.com"} />
         <meta property="og:locale" content="en_US" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={"https://www.rajsavaliya.com"} />
+        <meta property="og:url" content={"https://www.sangeetapatel.com"} />
         <meta property="og:site_name" content="Sangeeta Patel" />
         <meta property="og:image" content="/mainthumbnail.PNG" />
         <meta property="og:image:width" content="1040" />
