@@ -1,11 +1,9 @@
-import { useRouter } from "next/router";
 import { projectsdata } from "../../Components/JSON/projectsdata";
 import ProjectDetails from "../../Components/ProjectDetails";
 import Head from "next/head";
 
 const Projectdetails = (props: any) => {
-  const router: any = useRouter();
-  const projectDetails = props.projects[parseInt(router.query.projectname) - 1];
+  const projectDetails = props.projectDetails;
   const altt = projectDetails?.name + " - " + projectDetails?.title;
   return (
     <>
@@ -34,25 +32,25 @@ const Projectdetails = (props: any) => {
   );
 };
 
-export function getStaticProps() {
+export function getStaticProps(context: any) {
   const projects = projectsdata();
+  const projectIndex = parseInt(context.params.projectname, 10) - 1;
+  const projectDetails = projects[projectIndex] || null;
+
   return {
     props: {
-      projects: projects,
+      projectDetails,
     },
   };
 }
 
 export async function getStaticPaths() {
+  const projects = projectsdata();
+
   return {
-    paths: [
-      { params: { projectname: "1" } },
-      { params: { projectname: "2" } },
-      { params: { projectname: "3" } },
-      { params: { projectname: "4" } },
-      { params: { projectname: "5" } },
-      { params: { projectname: "6" } },
-    ],
+    paths: projects.map((_: any, index: number) => ({
+      params: { projectname: String(index + 1) },
+    })),
     fallback: false, // can also be true or 'blocking'
   };
 }

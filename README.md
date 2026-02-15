@@ -2,7 +2,7 @@
 
 An Visual Studio Themed Developer Portfolio built using TypeScript, Next.js and Tailwind.
 
-Live Link: <a href="https://www.rajsavaliya.com/" >rajsavaliya.com</a>
+Live Link: <a href="https://www.sangeetapatel.com/" >sangeetapatel.com</a>
 
 > *Warning*
 > ### As was getting many requests for open sourcing the repository, i have open sourced it, but please note that code of this project is pure mess, since i created this as a practice while learning Next.js. Use at your own risk, if anyone wants to contribute, It will help people a lot. Thanks.
@@ -39,6 +39,22 @@ npm install
 ```sh
 npm run dev
 ```
+
+## Contact Form Setup (AWS SES)
+
+Create `.env.local` with:
+
+```sh
+AWS_REGION=ap-south-1
+AWS_ACCESS_KEY_ID=your_aws_access_key_id
+AWS_SECRET_ACCESS_KEY=your_aws_secret_access_key
+SES_FROM_EMAIL=verified-sender@example.com
+CONTACT_TO_EMAIL=your-receiving-email@example.com
+```
+
+Notes:
+- `SES_FROM_EMAIL` must be verified in AWS SES.
+- If your SES account is in sandbox, `CONTACT_TO_EMAIL` must also be verified.
 
 ## License
 

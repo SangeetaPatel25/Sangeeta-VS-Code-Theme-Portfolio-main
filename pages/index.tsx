@@ -157,7 +157,7 @@ const Home: NextPage = () => {
                         <p className="text-blue-500 cursor-pointer text-sm pb-2 font-sans flex justify-start gap-1 items-center">
                           {item?.slice(1)}{" "}
                           <p className="text-gray-300 pl-2 text-sm ">
-                            E:/RajSavaliya{item}
+                            E:/SangeetaPatel{item}
                           </p>
                         </p>
                       </Link>

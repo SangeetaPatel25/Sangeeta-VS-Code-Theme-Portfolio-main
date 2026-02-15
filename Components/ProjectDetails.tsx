@@ -1,7 +1,6 @@
 import { Scrollbars } from "react-custom-scrollbars";
 import Image from "next/legacy/image";
 import { useMediaQuery } from "react-responsive";
-import Zoom from "react-medium-image-zoom";
 
 const ProjectDetails: React.FC<any> = ({ projectDetails, altt }: any) => {
   let isTabletOrMobile = useMediaQuery({ query: "(max-width: 943px)" });
@@ -28,12 +27,21 @@ const ProjectDetails: React.FC<any> = ({ projectDetails, altt }: any) => {
             width: "100%",
             borderRadius: "1em",
             height: "50vh",
-            backgroundImage: `url(${projectDetails.banner})`,
             paddingBottom: "35%",
-            backgroundPosition: "center",
+            backgroundImage: `url(${projectDetails.banner})`,
+            backgroundPosition: projectDetails.bannerPosition || "center top",
             backgroundSize: "cover",
           }}
-        ></div>
+          className="p-8 flex items-end"
+        >
+          <div>
+            <p className="text-5xl font-extrabold text-white leading-tight">
+              {projectDetails.name}
+            </p>
+            <p className="text-indigo-300 text-lg mt-2">by Sangeeta Patel</p>
+            <p className="text-gray-300 text-lg mt-2">{projectDetails.title}</p>
+          </div>
+        </div>
         <div className="  pb-6 maincontainerprofileprojects w-full">
           <div className="mx-auto boxprojectdetails shadow-lg sm:px-6 lg:px-8">
             <div className="overflow-hidden  shadow-xl dark:bg-gray-800 rounded-xl sm:rounded-lg">
@@ -114,30 +122,6 @@ const ProjectDetails: React.FC<any> = ({ projectDetails, altt }: any) => {
               </div>
             </div>
           </div>
-          <div className=" pl-5 pr-5 mt-3 ml-5 mr-5 mb-3">
-            <div className="mt-6 pb-2 text-gray-400 font-semibold text-2xl dark:text-gray-400">
-              Snapshots
-            </div>
-            <div className="w-full mt-2 mb-5 pb-5 grid grid-cols-1s xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 xs:grid-cols-1 ">
-              {projectDetails?.snapshots.map((shot: string, index: any) => (
-                <div
-                  className="mr-3 mb-3"
-                  key={altt + `${isTabletOrMobile && "scren"} ${index}`}
-                >
-                  <Zoom zoomMargin={100}>
-                    <Image
-                      className="text-center rounded-xl "
-                      src={shot}
-                      alt={altt}
-                      width="3000"
-                      height={projectDetails.height}
-                      objectPosition="center"
-                    />
-                  </Zoom>
-                </div>
-              ))}
-            </div>
-          </div>
           <h2 className="text-3xl pl-3 pt-2 pb-1 text-indigo-500 font-semibold tracking-wide uppercase">
             Other Projects
           </h2>
@@ -197,10 +181,19 @@ const ProjectDetails: React.FC<any> = ({ projectDetails, altt }: any) => {
           borderRadius: "1em",
           height: "50vh",
           backgroundImage: `url(${projectDetails.banner})`,
-          backgroundPosition: "center",
+          backgroundPosition: projectDetails.bannerPosition || "center top",
           backgroundSize: "cover",
         }}
-      ></div>
+        className="p-4 flex items-end"
+      >
+        <div>
+          <p className="text-2xl font-extrabold text-white leading-tight">
+            {projectDetails.name}
+          </p>
+          <p className="text-indigo-300 text-sm mt-1">by Sangeeta Patel</p>
+          <p className="text-gray-300 text-sm mt-1">{projectDetails.title}</p>
+        </div>
+      </div>
       <div className=" ml-2 mr-2 mt-2 shadow-lg ">
         <div className="overflow-hidden  shadow-xl dark:bg-gray-800 rounded-xl sm:rounded-lg">
           <div>
@@ -271,30 +264,6 @@ const ProjectDetails: React.FC<any> = ({ projectDetails, altt }: any) => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div className="  mt-3 pl-2 pr-2  mb-36 pb-20">
-        <div className="mt-6 pb-2 text-gray-400 font-semibold text-xl dark:text-gray-400">
-          Snapshots
-        </div>
-        <div className="w-full mt-2 mb-5 pb-5 grid grid-cols-1s xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 xs:grid-cols-1 ">
-          {projectDetails.snapshots.map((shot: string) => (
-            <div
-              key={shot + `${isTabletOrMobile && "moba"}`}
-              className="mr-3 mb-3"
-            >
-              <Zoom zoomMargin={100}>
-                <Image
-                  className="text-center rounded-xl "
-                  src={shot}
-                  alt={altt}
-                  width="3000"
-                  height={projectDetails.height}
-                  objectPosition="center"
-                />
-              </Zoom>
-            </div>
-          ))}
         </div>
       </div>
     </div>

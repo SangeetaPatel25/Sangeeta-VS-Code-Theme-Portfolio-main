@@ -1,57 +1,74 @@
-// Replace below project details with your project details. Add all your projects details here as per below object structure, and it will populate it in projects sections.
+// Project details used by /Projects and /Projects/[projectname].
 export const projectsdata = () => [
   {
-    title: "Project Title",
-    name: "Project Name",
-    banner: "/xporthumb.png",
+    title: "MERN Stack Application",
+    name: "KISAN",
+    banner: "/kisanthumb.png",
+    bannerPosition: "center 18%",
     skills: [
-      "JavaScript",
-      "Node.js",
-      "React.js",
-      "Express",
       "MongoDB",
-      "Bootsrap",
-      "CSS3",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "PWA",
+      "JavaScript",
+      "HTML",
+      "CSS",
     ],
-    description: `An Online Service to easily Share large or small files of any format, with anyone around the world. `,
-    //(Optional) Live link of your project, if hosted
+    description:
+      "Helping Farmers Sell Products Online through a progressive web application.",
     link: null,
-    github: "https://github.com/SRX9/Xport---OOSE-Project",
-    // Logo Image of your project
-    logo: "/xportlogo.jpg",
+    github: null,
+    logo: "/kisanthumb.png",
     features: [
-      "Upload and share any file of size upto 1GB of any format like text file, images, videos, application, pdf, excel, ppt and more.",
-      "Other important sections like User Profile, Tracking of number of files shared, amount of data transported, authentication and more.",
+      "Developed a MERN-based progressive web application enabling farmers to sell fresh produce directly to customers.",
+      "Reduced intermediary costs and improved farmer profitability through direct-to-consumer workflows.",
     ],
-    // Screenshots of your project
-    snapshots: [
-      "/xport/Send1-min.png",
-      "/xport/send2-min.png",
-      "/xport/send3-min.png",
-      "/xport/Recieve-min.png",
-      "/xport/User profile-min.png",
-      "/xport/login-min.png",
-      "/xport/register-min.png",
-      "/xport/edit account-min.png",
-      "/xport/delete-min.png",
-    ],
-    height: 1900,
+    snapshots: ["/kisanthumb.png", "/homeautomation.png"],
+    height: 1200,
     others: [
       {
-        link: "/Projects/5",
-        thumbnail: "/shortthumb.jpg",
-        logo: "/shortlogo.jpg",
-        title: "Shortlit - Resume Shortlisting Service",
-        description: `Resume Shortlisting Service to find the best fit for
-                          the job.`,
+        link: "/Projects/2",
+        thumbnail: "/homeautomation.png",
+        logo: "/homeautomation.png",
+        title: "Voice Controlled Home Automation",
+        description:
+          "Arduino, Google Assistant, and MQTT based appliance control system.",
       },
+    ],
+  },
+  {
+    title: "Arduino, Google Assistant, MQTT",
+    name: "Voice Controlled Home Automation",
+    banner: "/homeautomation.png",
+    bannerPosition: "center top",
+    skills: [
+      "Arduino",
+      "Google Assistant",
+      "MQTT",
+      "Adafruit MQTT",
+      "Arduino IDE",
+      "Embedded Systems",
+    ],
+    description:
+      "A voice-controlled system to turn home appliances on and off using Google Assistant.",
+    link: null,
+    github: null,
+    logo: "/homeautomation.png",
+    features: [
+      "Built a voice-controlled system to turn home appliances on and off using Google Assistant.",
+      "Implemented MQTT-based communication using Arduino IDE and Adafruit MQTT libraries.",
+    ],
+    snapshots: ["/homeautomation.png", "/kisanthumb.png"],
+    height: 1200,
+    others: [
       {
-        link: "/Projects/4",
-        thumbnail: "/firflowthumb.jpg",
-        logo: "/firelogo.jpg",
-        title: "fireflow - Anonymous Chat Rooms ",
-        description: `Instant messaging webapp to chat with people in
-                          groups.`,
+        link: "/Projects/1",
+        thumbnail: "/kisanthumb.png",
+        logo: "/kisanthumb.png",
+        title: "KISAN",
+        description:
+          "MERN-based PWA helping farmers sell produce directly to customers.",
       },
     ],
   },

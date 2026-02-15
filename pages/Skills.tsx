@@ -68,6 +68,56 @@ const Skills: NextPage = () => {
               <div className="relative">
                 <dt>
                   <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/officel/80/php-logo.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    PHP
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/fluency/96/laravel.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    Laravel
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/fluency/96/api-settings.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    REST APIs
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/ios-filled/100/000000/sql.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    MySQL
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/color/48/000000/mongodb.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    MongoDB
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
                     <img src="https://img.icons8.com/color/48/null/python--v1.png" />
                   </div>
                   <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
@@ -83,6 +133,76 @@ const Skills: NextPage = () => {
               Full-Stack Development
             </p>
             <dl className="space-y-10 mt-4 md:space-y-0 md:grid md:grid-cols-2 xl:grid-cols-5 lg:grid-cols-3 sm:grid-cols-1 xs:grid-cols-1 md:gap-x-8 md:gap-y-10">
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/fluency/96/lightning-bolt.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    Livewire
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/external-tal-revivo-color-tal-revivo/96/external-laravel-is-a-free-open-source-php-web-framework-logo-color-tal-revivo.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    Blade
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/color/96/html-5--v1.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    HTML
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/color/96/css3.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    CSS
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/color/96/task.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    Data Validation
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/fluency/96/time-machine.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    CRON Automation
+                  </p>
+                </dt>
+              </div>
+              <div className="relative">
+                <dt>
+                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
+                    <img src="https://img.icons8.com/fluency/96/document.png" />
+                  </div>
+                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
+                    API Documentation
+                  </p>
+                </dt>
+              </div>
               <div className="relative">
                 <dt>
                   <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
@@ -113,16 +233,6 @@ const Skills: NextPage = () => {
                   </div>
                   <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
                     Next.js
-                  </p>
-                </dt>
-              </div>
-              <div className="relative">
-                <dt>
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
-                    <img src="https://bourhaouta.gallerycdn.vsassets.io/extensions/bourhaouta/tailwindshades/0.0.5/1592520164095/Microsoft.VisualStudio.Services.Icons.Default" />
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
-                    Tailwind
                   </p>
                 </dt>
               </div>
@@ -180,30 +290,10 @@ const Skills: NextPage = () => {
               <div className="relative">
                 <dt>
                   <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
-                    <img src="https://img.icons8.com/color/48/null/redis.png" />{" "}
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
-                    Redis
-                  </p>
-                </dt>
-              </div>
-              <div className="relative">
-                <dt>
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
                     <img src="https://img.icons8.com/color/48/null/postgreesql.png" />
                   </div>
                   <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
                     PostgresSQL
-                  </p>
-                </dt>
-              </div>
-              <div className="relative">
-                <dt>
-                  <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Cassandra_logo.svg/1200px-Cassandra_logo.svg.png" />
-                  </div>
-                  <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
-                    Cassandra
                   </p>
                 </dt>
               </div>
@@ -353,7 +443,7 @@ const Skills: NextPage = () => {
               <div className="relative">
                 <dt>
                   <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
-                    <img src="https://img.icons8.com/color/144/sentry.png" />
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sentry/sentry-original.svg" />
                   </div>
                   <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
                     Sentry
@@ -363,7 +453,7 @@ const Skills: NextPage = () => {
               <div className="relative">
                 <dt>
                   <div className="absolute flex items-center justify-center h-12 w-12 rounded-md bg-white text-white">
-                    <img src="https://img.icons8.com/color/144/sonarqube.png" />
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sonarqube/sonarqube-original.svg" />
                   </div>
                   <p className="ml-16 text-lg leading-6 font-medium pt-3 text-gray-100">
                     SonarQube

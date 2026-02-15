@@ -31,14 +31,6 @@ export const SideSecondPanel: React.FC<IProps> = (props: any) => {
       setActiveCurrentSubLink("1");
     } else if (currentSubLink === "2") {
       setActiveCurrentSubLink("2");
-    } else if (currentSubLink === "3") {
-      setActiveCurrentSubLink("3");
-    } else if (currentSubLink === "4") {
-      setActiveCurrentSubLink("4");
-    } else if (currentSubLink === "5") {
-      setActiveCurrentSubLink("5");
-    } else if (currentSubLink === "6") {
-      setActiveCurrentSubLink("6");
     } else if (currentSubLink === "") {
       setActiveCurrentSubLink("index.html");
     } else if (currentSubLink === "Hobbies") {
@@ -168,9 +160,9 @@ export const SideSecondPanel: React.FC<IProps> = (props: any) => {
                     }`}
                   >
                     <SidePanelSubLink
-                      name="Ayedot.js"
+                      name="Kisan.jsx"
                       link="/Projects/1"
-                      icon={<span className="icons8-nodejs"></span>}
+                      icon={<span className="icons8-react"></span>}
                     />
                   </li>
                   <li
@@ -183,69 +175,9 @@ export const SideSecondPanel: React.FC<IProps> = (props: any) => {
                     }`}
                   >
                     <SidePanelSubLink
-                      name="Ayefan.js"
+                      name="HomeAutomation.ino"
                       link="/Projects/2"
-                      icon={<span className="icons8-react"></span>}
-                    />
-                  </li>
-                  <li
-                    onClick={() => {
-                      router.push("/Projects/3");
-                      isTabletOrMobile ? props.closeSideMenu() : null;
-                    }}
-                    className={` smallSide ${
-                      activeCurrentSubLink === "3" ? "active" : ""
-                    }`}
-                  >
-                    <SidePanelSubLink
-                      name="Onwos.ts"
-                      link="/Projects/3"
-                      icon={<span className="icons8-angularjs"></span>}
-                    />
-                  </li>
-                  <li
-                    onClick={() => {
-                      router.push("/Projects/4");
-                      isTabletOrMobile ? props.closeSideMenu() : null;
-                    }}
-                    className={` smallSide ${
-                      activeCurrentSubLink === "4" ? "active" : ""
-                    }`}
-                  >
-                    <SidePanelSubLink
-                      name="fireflow.js"
-                      link="/Projects/4"
-                      icon={<span className="icons8-react"></span>}
-                    />
-                  </li>
-                  <li
-                    onClick={() => {
-                      router.push("/Projects/5");
-                      isTabletOrMobile ? props.closeSideMenu() : null;
-                    }}
-                    className={` smallSide ${
-                      activeCurrentSubLink === "5" ? "active" : ""
-                    }`}
-                  >
-                    <SidePanelSubLink
-                      name="Shortlit.js"
-                      link="/Projects/5"
-                      icon={<span className="icons8-nodejs"></span>}
-                    />
-                  </li>
-                  <li
-                    onClick={() => {
-                      router.push("/Projects/6");
-                      isTabletOrMobile ? props.closeSideMenu() : null;
-                    }}
-                    className={` smallSide ${
-                      activeCurrentSubLink === "6" ? "active" : ""
-                    }`}
-                  >
-                    <SidePanelSubLink
-                      name="Xport.js"
-                      link="/Projects/6"
-                      icon={<span className="icons8-react"></span>}
+                      icon={<span className="icons8-cplusplus"></span>}
                     />
                   </li>
                 </ul>
@@ -314,21 +246,6 @@ export const SideSecondPanel: React.FC<IProps> = (props: any) => {
                       name="Hobbies.cpp"
                       link="/Hobbies"
                       icon={<span className="icons8-cplusplus"></span>}
-                    />
-                  </li>
-                  <li
-                    onClick={() => {
-                      router.push("/Blogs");
-                      isTabletOrMobile ? props.closeSideMenu() : null;
-                    }}
-                    className={` smallSide ${
-                      activeCurrentSubLink === "Blogs" ? "active" : ""
-                    }`}
-                  >
-                    <SidePanelSubLink
-                      name="Blogs.py"
-                      link="/Blogs"
-                      icon={<span className="icons8-typescript"></span>}
                     />
                   </li>
                   <li

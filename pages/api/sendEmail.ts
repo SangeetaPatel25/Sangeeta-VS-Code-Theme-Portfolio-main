@@ -2,60 +2,83 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import AWS from "aws-sdk";
 
 type Data = {
-  data: any;
-  error: any;
+  data: boolean;
+  error: string;
 };
-AWS.config.update({ region: "ap-south-1" });
+AWS.config.update({ region: process.env.AWS_REGION || "ap-south-1" });
 
-export default function handler(
+export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<Data>
 ) {
-  var params = {
+  if (req.method !== "POST") {
+    return res.status(405).json({ data: false, error: "Method not allowed." });
+  }
+
+  const name = String(req.body?.name || "").trim();
+  const email = String(req.body?.email || "").trim();
+  const message = String(req.body?.message || "").trim();
+
+  if (!name || !email || !message) {
+    return res
+      .status(400)
+      .json({ data: false, error: "Name, email and message are required." });
+  }
+
+  const toAddress = process.env.CONTACT_TO_EMAIL;
+  const fromAddress = process.env.SES_FROM_EMAIL;
+  const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
+  const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
+  const region = process.env.AWS_REGION || "ap-south-1";
+
+  if (!toAddress || !fromAddress || !accessKeyId || !secretAccessKey) {
+    return res.status(500).json({
+      data: false,
+      error: "Email service is not configured on the server.",
+    });
+  }
+
+  const params = {
     Destination: {
       CcAddresses: [],
-      // replace below email with email to which you want to receive the message
-      ToAddresses: ["toemail@tomail.com"],
+      ToAddresses: [toAddress],
     },
     Message: {
       Body: {
         Html: {
           Charset: "UTF-8",
           Data: `<div>
-            My Name: ${req.body.name}
+            My Name: ${name}
           </div><div>
-            My Message: <b>${req.body.message}</b>
+            My Message: <b>${message}</b>
           </div><div>
-            My Email: </i>${req.body.email}</i>
+            My Email: ${email}
           </div>`,
         },
       },
       Subject: {
         Charset: "UTF-8",
-        Data: `Hi I am ${req?.body?.name}, from contact page.`,
+        Data: `New contact form message from ${name}`,
       },
     },
-    Source: "youremail@gmail.com",
-    ReplyToAddresses: [],
+    Source: fromAddress,
+    ReplyToAddresses: [email],
   };
 
-  var sendPromise = new AWS.SES({
+  const ses = new AWS.SES({
     apiVersion: "2010-12-01",
-    // Use env variables for below secret keys
-    accessKeyId: "awsAccessKey",
-    secretAccessKey: "awsSecretAccessKey",
-    region: "ap-south-1",
-  })
-    .sendEmail(params)
-    .promise();
+    accessKeyId,
+    secretAccessKey,
+    region,
+  });
 
-  sendPromise
-    .then(function (data) {
-      console.log(data);
-      res.status(200).json({ data: true, error: "" });
-    })
-    .catch(function (err) {
-      console.error(err, err.stack);
-      res.status(200).json({ data: true, error: "" });
-    });
+  try {
+    await ses.sendEmail(params).promise();
+    return res.status(200).json({ data: true, error: "" });
+  } catch (err) {
+    console.error(err);
+    return res
+      .status(500)
+      .json({ data: false, error: "Failed to send email. Please try again." });
+  }
 }

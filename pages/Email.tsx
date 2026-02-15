@@ -15,27 +15,40 @@ const Email: NextPage = () => {
   const [done, setDone] = useState(false);
 
   const finalSendEmail = async () => {
-    setLoading(true);
-    const data = {
-      email: email,
-      message: message,
-      name: name,
-    };
-    const res = await fetch("/api/sendEmail", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-    await res.json();
+    try {
+      setLoading(true);
+      const data = {
+        email: email.trim(),
+        message: message.trim(),
+        name: name.trim(),
+      };
+      const res = await fetch("/api/sendEmail", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
-    setError("");
-    setEmail("");
-    setMessage("");
-    setName("");
-    setLoading(false);
-    setDone(true);
+      const response = await res.json();
+
+      if (!res.ok || response?.error) {
+        setError(response?.error || "Failed to send email. Please try again.");
+        setDone(false);
+        return;
+      }
+
+      setError("");
+      setEmail("");
+      setMessage("");
+      setName("");
+      setDone(true);
+    } catch (err) {
+      setError("Failed to send email. Please try again.");
+      setDone(false);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -150,12 +163,9 @@ const Email: NextPage = () => {
                             } else if (message === "") {
                               setError("Please enter your message.");
                             } else if (name === "") {
-                              setError("Please enter Sangeeta Patel.");
+                              setError("Please enter your name.");
                             } else {
                               setError("");
-                              setEmail("");
-                              setMessage("");
-                              setName("");
                               finalSendEmail();
                             }
                           }}
@@ -281,12 +291,9 @@ const Email: NextPage = () => {
                           } else if (message === "") {
                             setError("Please enter your message.");
                           } else if (name === "") {
-                            setError("Please enter Sangeeta Patel.");
+                            setError("Please enter your name.");
                           } else {
                             setError("");
-                            setEmail("");
-                            setMessage("");
-                            setName("");
                             finalSendEmail();
                           }
                         }}
