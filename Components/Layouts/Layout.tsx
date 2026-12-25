@@ -13,11 +13,19 @@ const Clock = dynamic(() => import("react-live-clock"), {
   ssr: false,
 });
 const Layout: React.FC = ({ children, visitorsCount }: any) => {
-  const isTabletOrMobile = useMediaQuery({ query: "(max-width: 943px)" });
+  const [hasMounted, setHasMounted] = useState(false);
+  const matchesTabletOrMobile = useMediaQuery({
+    query: "(max-width: 943px)",
+  });
+  const isTabletOrMobile = hasMounted && matchesTabletOrMobile;
   const [VisitorCount, setVisitorCount] = useState("");
   const [openSideMenu, setOpenSideMenu] = useState(false);
 
   const router = useRouter();
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   useEffect(() => {
     if (isTabletOrMobile) {

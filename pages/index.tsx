@@ -1,25 +1,36 @@
 import type { NextPage } from "next";
 import Head from "next/head";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import Link from "next/link";
-import { useRouter } from "next/router";
 
 const Home: NextPage = () => {
   const [index, setIndex] = useState(0);
-  const isTabletOrMobile = useMediaQuery({ query: "(max-width: 943px)" });
-  const router = useRouter();
-
-  const recentLinks = useMemo(() => {
-    if (typeof window !== "undefined") {
-      let recentLinksVals: any = localStorage.getItem("history");
-      recentLinksVals = recentLinksVals ? JSON.parse(recentLinksVals) : [];
-      return recentLinksVals;
-    }
-    return [];
-  }, [router.pathname]);
+  const [hasMounted, setHasMounted] = useState(false);
+  const [recentLinks, setRecentLinks] = useState<string[]>([]);
+  const matchesTabletOrMobile = useMediaQuery({
+    query: "(max-width: 943px)",
+  });
+  const isTabletOrMobile = hasMounted && matchesTabletOrMobile;
 
   useEffect(() => {
+    const storedRecentLinks = localStorage.getItem("history");
+    if (!storedRecentLinks) {
+      return;
+    }
+
+    const parsedRecentLinks: unknown = JSON.parse(storedRecentLinks);
+    if (Array.isArray(parsedRecentLinks)) {
+      setRecentLinks(
+        parsedRecentLinks.filter(
+          (link): link is string => typeof link === "string"
+        )
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    setHasMounted(true);
     const intervalId = setInterval(() => setIndex((index) => index + 1), 2000);
     return () => clearTimeout(intervalId);
   }, []);
@@ -152,14 +163,14 @@ const Home: NextPage = () => {
                   </p>
                 ) : (
                   <div className="pt-1">
-                    {recentLinks?.map((item: any, index: number) => (
+                    {recentLinks.map((item: string, index: number) => (
                       <Link passHref href={item} key={`link-recent-${index}`}>
-                        <p className="text-blue-500 cursor-pointer text-sm pb-2 font-sans flex justify-start gap-1 items-center">
-                          {item?.slice(1)}{" "}
+                        <div className="text-blue-500 cursor-pointer text-sm pb-2 font-sans flex justify-start gap-1 items-center">
+                          {item.slice(1)}{" "}
                           <p className="text-gray-300 pl-2 text-sm ">
                             E:/SangeetaPatel{item}
                           </p>
-                        </p>
+                        </div>
                       </Link>
                     ))}
                   </div>

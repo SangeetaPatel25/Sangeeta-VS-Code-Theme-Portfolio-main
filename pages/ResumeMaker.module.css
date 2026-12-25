@@ -1,0 +1,411 @@
+.page {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 1.25rem;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1500px;
+  margin: 0 auto 1.25rem;
+}
+
+.pageTitle {
+  color: #111827;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pageDescription,
+.helpText,
+.storageMessage {
+  margin-top: 0.35rem;
+  color: #4b5563;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.storageMessage {
+  color: #166534;
+  font-size: 0.8rem;
+}
+
+.importMessage {
+  margin-top: 0.35rem;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.fileInput {
+  display: none;
+}
+
+.primaryButton,
+.secondaryButton,
+.addButton,
+.removeButton {
+  min-height: 2.5rem;
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.primaryButton:hover {
+  background: #1e40af;
+}
+
+.primaryButton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.secondaryButton {
+  border: 1px solid #9ca3af;
+  background: #fff;
+  color: #374151;
+}
+
+.secondaryButton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.addButton {
+  border: 1px dashed #6b7280;
+  background: #fff;
+  color: #1d4ed8;
+}
+
+.removeButton {
+  min-height: auto;
+  border: 0;
+  background: transparent;
+  color: #b91c1c;
+  padding: 0.2rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) minmax(390px, 1.1fr);
+  align-items: start;
+  gap: 1rem;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.editorPanel,
+.previewPanel {
+  min-width: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 0.65rem;
+  padding: 1rem;
+}
+
+.editorPanel {
+  background: #fff;
+}
+
+.editorPanel > h2,
+.previewHeading h2 {
+  color: #111827;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.fieldset {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+  margin-top: 1.25rem;
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 0.8rem;
+}
+
+.fieldset legend {
+  padding-right: 0.5rem;
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.fieldset label {
+  display: grid;
+  gap: 0.3rem;
+  color: #374151;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.fieldset input,
+.fieldset textarea {
+  width: 100%;
+  border: 1px solid #9ca3af;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: #111827;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.fieldset textarea {
+  resize: vertical;
+}
+
+.fieldset input:focus,
+.fieldset textarea:focus,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.addButton:focus-visible,
+.removeButton:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.entry {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.45rem;
+  padding: 0.75rem;
+}
+
+.entryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.entryHeader h3 {
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.previewPanel {
+  background: #e5e7eb;
+}
+
+.previewHeading {
+  margin-bottom: 0.75rem;
+}
+
+.resumePaper {
+  width: 100%;
+  max-width: 816px;
+  min-height: 1056px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(17 24 39 / 14%);
+  color: #111;
+  padding: 0.65in;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.resumeHeader {
+  border-bottom: 1px solid #6b7280;
+  padding-bottom: 0.7rem;
+  text-align: center;
+}
+
+.resumeHeader h1 {
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.resumeHeader p {
+  margin-top: 0.25rem;
+  color: #222;
+}
+
+.contactLine {
+  font-size: 9.5pt;
+}
+
+.resumeSection {
+  margin-top: 1rem;
+  break-inside: avoid;
+}
+
+.resumeSection h2 {
+  border-bottom: 1px solid #777;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.15rem;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.resumeSection p {
+  white-space: pre-wrap;
+}
+
+.resumeEntry {
+  margin-top: 0.55rem;
+  break-inside: avoid;
+}
+
+.resumeEntryHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+
+.resumeEntryHeading strong {
+  font-weight: 700;
+}
+
+.resumeEntryHeading span {
+  color: #333;
+  font-size: 9.5pt;
+}
+
+.resumePaper ul {
+  margin: 0.2rem 0 0 1.1rem;
+  padding: 0;
+  list-style: disc;
+}
+
+.resumePaper li {
+  margin: 0.1rem 0;
+  list-style: disc;
+}
+
+@media (max-width: 1050px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .previewPanel {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 0.75rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+
+  .twoColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resumePaper {
+    min-height: 0;
+    padding: 0.35in;
+  }
+}
+
+@media print {
+  .page {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+
+  .toolbar,
+  .editorPanel,
+  .previewHeading {
+    display: none !important;
+  }
+
+  .workspace,
+  .previewPanel {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+
+  .resumePaper {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #111 !important;
+    font-size: 10pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .resumeHeader {
+    padding-bottom: 0.5rem !important;
+  }
+
+  .resumeSection {
+    margin-top: 0.7rem !important;
+    break-inside: auto !important;
+  }
+
+  .resumeSection h2 {
+    margin-bottom: 0.3rem !important;
+    break-after: avoid !important;
+  }
+
+  .resumeEntry {
+    margin-top: 0.4rem !important;
+  }
+
+  .resumePaper ul {
+    margin-top: 0.1rem !important;
+  }
+
+  .resumePaper li {
+    margin: 0 !important;
+  }
+}

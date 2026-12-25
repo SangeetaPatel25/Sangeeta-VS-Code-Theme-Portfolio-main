@@ -80,7 +80,7 @@ const ProjectDetails: React.FC<any> = ({ projectDetails, altt }: any) => {
                       style={{ marginRight: "-55px" }}
                     >
                       <a
-                        href="https://ayedot.com"
+                        href={projectDetails.link}
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -224,7 +224,11 @@ const ProjectDetails: React.FC<any> = ({ projectDetails, altt }: any) => {
               )}
               {projectDetails.link && (
                 <div className="float-right butto pr-4 inline-block pt-3 text-md font-bold text-blue-400">
-                  <a href="https://ayedot.com" target="_blank" rel="noreferrer">
+                  <a
+                    href={projectDetails.link}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {projectDetails.link}
                   </a>
                 </div>

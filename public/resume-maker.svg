@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+  <title id="title">ATS-friendly resume preview</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="520" rx="28" fill="url(#background)"/>
+  <rect x="95" y="46" width="405" height="428" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
+  <text x="130" y="102" fill="#111827" font-family="Arial, sans-serif" font-size="31" font-weight="700">YOUR NAME</text>
+  <text x="130" y="133" fill="#475569" font-family="Arial, sans-serif" font-size="17">Professional Headline</text>
+  <path d="M130 154h335" stroke="#64748b" stroke-width="2"/>
+  <text x="130" y="187" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="16" font-weight="700">PROFESSIONAL SUMMARY</text>
+  <path d="M130 204h325M130 220h298M130 236h314" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <text x="130" y="275" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="16" font-weight="700">EXPERIENCE</text>
+  <path d="M130 293h210M130 309h315M145 326h276M145 342h244M130 365h192M130 381h300M145 398h262M145 414h230" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(570 113)" font-family="Arial, sans-serif">
+    <text x="0" y="0" fill="#1e3a8a" font-size="18" font-weight="700">Simple. Clear. ATS-friendly.</text>
+    <text x="0" y="45" fill="#334155" font-size="17">Live resume preview</text>
+    <text x="0" y="82" fill="#334155" font-size="17">Editable experience and education</text>
+    <text x="0" y="119" fill="#334155" font-size="17">Skills, courses, and projects</text>
+    <text x="0" y="156" fill="#334155" font-size="17">Private browser-local draft</text>
+    <rect x="0" y="194" width="270" height="54" rx="10" fill="#1d4ed8"/>
+    <text x="135" y="228" fill="#fff" font-size="18" font-weight="700" text-anchor="middle">Print or Save as PDF</text>
+  </g>
+</svg>
