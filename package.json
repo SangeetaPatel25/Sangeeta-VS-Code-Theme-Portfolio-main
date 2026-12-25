@@ -28,7 +28,6 @@
     "sharp": "^0.29.2"
   },
   "devDependencies": {
-    "@next/swc-win32-x64-msvc": "^13.2.4",
     "@types/node": "16.11.6",
     "@types/react": "17.0.33",
     "@types/react-scrollbar": "^0.5.3",
