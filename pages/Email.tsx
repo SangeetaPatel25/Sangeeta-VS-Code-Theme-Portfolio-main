@@ -1,11 +1,15 @@
 import { NextPage } from "next";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Scrollbars } from "react-custom-scrollbars-2";
 import { useMediaQuery } from "react-responsive";
 import Head from "next/head";
 
 const Email: NextPage = () => {
-  const isTabletOrMobile = useMediaQuery({ query: "(max-width: 943px)" });
+  const [hasMounted, setHasMounted] = useState(false);
+  const matchesTabletOrMobile = useMediaQuery({
+    query: "(max-width: 943px)",
+  });
+  const isTabletOrMobile = hasMounted && matchesTabletOrMobile;
 
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -13,6 +17,10 @@ const Email: NextPage = () => {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   const finalSendEmail = async () => {
     try {

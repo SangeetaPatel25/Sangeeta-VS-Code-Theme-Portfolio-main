@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import styles from "./Layout.module.css";
 import { SideSecondPanel } from "./SeondPanel/SideSecondPanel";
 import dynamic from "next/dynamic";
-import countapi from "countapi-js";
-import { numberTOWords } from "../Helper/utility";
 import { SideMainPanel } from "./SideMainPanel/SideMainPanel";
 import Link from "next/link";
 import { useMediaQuery } from "react-responsive";
@@ -12,13 +10,12 @@ import { useRouter } from "next/router";
 const Clock = dynamic(() => import("react-live-clock"), {
   ssr: false,
 });
-const Layout: React.FC = ({ children, visitorsCount }: any) => {
+const Layout: React.FC = ({ children }: any) => {
   const [hasMounted, setHasMounted] = useState(false);
   const matchesTabletOrMobile = useMediaQuery({
     query: "(max-width: 943px)",
   });
   const isTabletOrMobile = hasMounted && matchesTabletOrMobile;
-  const [VisitorCount, setVisitorCount] = useState("");
   const [openSideMenu, setOpenSideMenu] = useState(false);
 
   const router = useRouter();
@@ -50,17 +47,6 @@ const Layout: React.FC = ({ children, visitorsCount }: any) => {
     setOpenSideMenu(!openSideMenu);
   };
 
-  useEffect(() => {
-  countapi
-    .visits("global")
-    .then((result: any) => {
-      setVisitorCount(numberTOWords(result.value));
-    })
-    .catch(() => {
-      // fallback value if API fails
-      setVisitorCount("0");
-    });
-}, []);
   return (
     <>
       <div className="header w-full">
@@ -171,7 +157,6 @@ const Layout: React.FC = ({ children, visitorsCount }: any) => {
             <li>React</li>
           </ul>
           <ul className="left  ">
-            <li>{VisitorCount} Total Visits</li>
             <li>
               {
                 <Clock
@@ -192,9 +177,6 @@ const Layout: React.FC = ({ children, visitorsCount }: any) => {
             <li>NEXT.JS</li>
             <li>TypeScript</li>
             <li>Tailwind</li>
-          </ul>
-          <ul className="left  ">
-            <li>{VisitorCount} Total Visits</li>
           </ul>
         </div>
       )}

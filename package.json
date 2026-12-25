@@ -11,7 +11,6 @@
   "dependencies": {
     "@vercel/analytics": "^0.1.5",
     "aws-sdk": "^2.1023.0",
-    "countapi-js": "^1.0.2",
     "moment": "^2.29.1",
     "moment-timezone": "^0.5.33",
     "next": "13.2.4",
