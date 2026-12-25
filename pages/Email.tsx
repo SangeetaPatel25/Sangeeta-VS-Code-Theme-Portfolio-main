@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Scrollbars } from "react-custom-scrollbars-2";
 import { useMediaQuery } from "react-responsive";
 import Head from "next/head";
+import emailjs from "@emailjs/browser";
 
 const Email: NextPage = () => {
   const [hasMounted, setHasMounted] = useState(false);
@@ -23,36 +24,37 @@ const Email: NextPage = () => {
   }, []);
 
   const finalSendEmail = async () => {
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setError("The contact form is not configured. Please try again later.");
+      setDone(false);
+      return;
+    }
+
     try {
       setLoading(true);
-      const data = {
-        email: email.trim(),
-        message: message.trim(),
-        name: name.trim(),
-      };
-      const res = await fetch("/api/sendEmail", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
         },
-        body: JSON.stringify(data),
-      });
-
-      const response = await res.json();
-
-      if (!res.ok || response?.error) {
-        setError(response?.error || "Failed to send email. Please try again.");
-        setDone(false);
-        return;
-      }
+        { publicKey }
+      );
 
       setError("");
       setEmail("");
       setMessage("");
       setName("");
       setDone(true);
-    } catch (err) {
-      setError("Failed to send email. Please try again.");
+    } catch (error) {
+      console.error("EmailJS contact form submission failed:", error);
+      setError("Your message could not be sent. Please try again later.");
       setDone(false);
     } finally {
       setLoading(false);

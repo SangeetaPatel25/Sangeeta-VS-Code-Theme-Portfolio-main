@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { Scrollbars } from "react-custom-scrollbars-2";
 import { animedata } from "../Components/JSON/animedata";
 import { useMediaQuery } from "react-responsive";
-import { AlarmType } from "aws-sdk/clients/cloudwatch";
 
 const AnimeComponent: React.FC = () => {
   const [play, setPlay] = useState<any>(true);
