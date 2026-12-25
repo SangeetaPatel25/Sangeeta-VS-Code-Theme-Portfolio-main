@@ -40,6 +40,25 @@ npm install
 npm run dev
 ```
 
+## Deploying to Vercel
+
+1. Sign in to [Vercel](https://vercel.com/) with GitHub.
+2. Select **Add New → Project** and import `SangeetaPatel25/Sangeeta-VS-Code-Theme-Portfolio-main`.
+3. Keep the detected Next.js framework and default build settings, then select **Deploy**.
+4. Vercel builds the `main` branch and provides a live URL. Future pushes to `main` trigger new deployments automatically.
+
+The portfolio can be deployed without email configuration. To enable the contact form, open the Vercel project's **Settings → Environment Variables** and add the variables below for the environments you use. Use values from your AWS SES setup; do not commit real credentials to GitHub.
+
+```sh
+AWS_REGION=ap-south-1
+AWS_ACCESS_KEY_ID=your_aws_access_key_id
+AWS_SECRET_ACCESS_KEY=your_aws_secret_access_key
+SES_FROM_EMAIL=verified-sender@example.com
+CONTACT_TO_EMAIL=your-receiving-email@example.com
+```
+
+`SES_FROM_EMAIL` must be verified in AWS SES. If your SES account is in the sandbox, `CONTACT_TO_EMAIL` must also be verified. Redeploy the project after changing environment variables.
+
 ## Contact Form Setup (AWS SES)
 
 Create `.env.local` with:
