@@ -7,7 +7,6 @@ const NextNProgress = dynamic(() => import("nextjs-progressbar"), {
   ssr: false,
 });
 
-import "react-medium-image-zoom/dist/styles.css";
 import dynamic from "next/dynamic";
 
 function MyApp({ Component, pageProps }: AppProps) {
