@@ -54,12 +54,12 @@ The portfolio can be deployed without email configuration. To enable the contact
 3. Create a `.env.local` file for local development, or add these variables under the Vercel project's **Settings → Environment Variables** for deployment:
 
 ```sh
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+emailjs_service_id=your_service_id
+emailjs_template_id=your_template_id
+emailjs_public_key=your_public_key
 ```
 
-These EmailJS identifiers are used by the browser and are not secrets. Do not put a private key in these variables. Configure allowed origins and abuse protection in EmailJS. Redeploy after changing Vercel environment variables.
+The lowercase variable names are required by this Vercel project setup. These EmailJS identifiers are exposed to the browser and are not secrets. Do not put a private key in these variables. Configure allowed origins and abuse protection in EmailJS. Redeploy after changing Vercel environment variables.
 
 ## License
 
